@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hwankatarinabluu.github.io/calcbench/sitemap.xml

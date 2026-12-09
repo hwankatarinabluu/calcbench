@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CalcBench — 免費 AI 成本、美國節稅與日韓旅遊預算計算機</title>
+  <meta name="description" content="快速、隱私、純瀏覽器運算的免費互動計算機：2026 AI 訂閱 vs. LLM API 成本、美國 401(k)/IRA/1099 年底節稅，以及東京、大阪、首爾自由行預算比較。" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://hwankatarinabluu.github.io/calcbench/zh-tw/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="CalcBench" />
+  <meta property="og:title" content="CalcBench — 免費互動式 AI 成本、美國節稅與旅遊預算工具" />
+  <meta property="og:description" content="免註冊、參數全可即時編輯。比較 AI 訂閱與 API 費用、試算美國節稅額度並規劃日韓旅遊預算。" />
+  <meta property="og:url" content="https://hwankatarinabluu.github.io/calcbench/zh-tw/" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="CalcBench — 免費互動式 AI 成本、美國節稅與旅遊預算工具" />
+  <meta name="twitter:description" content="免註冊、參數全可即時編輯。比較 AI 訂閱與 API 費用、試算美國節稅額度並規劃日韓旅遊預算。" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "CalcBench — 免費互動式計算工具中心",
+  "url": "https://hwankatarinabluu.github.io/calcbench/zh-tw/",
+  "description": "免費、純瀏覽器本機運算的線上計算機集合，涵蓋 AI API 與訂閱定價、2026 美國年底節稅與東京、大阪、首爾旅遊預算。",
+  "inLanguage": "zh-Hant"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "CalcBench Interactive Calculators",
+  "url": "https://hwankatarinabluu.github.io/calcbench/zh-tw/",
+  "numberOfItems": 3,
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "2026 AI 訂閱 vs. LLM API 成本比較計算機",
+      "url": "https://hwankatarinabluu.github.io/ai-cost-calc/zh-tw/",
+      "description": "比較每月 $20–$200 固定 AI 方案與 GPT-4o、Claude Sonnet、Gemini Pro 及 Mini/Flash API 按量計費，含快取折扣與每日損益平衡點。"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "2026 美國年底節稅試算機（401(k)、IRA 與 1099）",
+      "url": "https://hwankatarinabluu.github.io/us-tax-2026/zh-tw/",
+      "description": "在 12 月 31 日前估算聯邦邊際與有效稅率，以及加碼提撥 401(k)、IRA、Solo 401(k) 與 HSA 可省下的稅金。"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "2026 東京 vs. 大阪 vs. 首爾自由行預算計算機",
+      "url": "https://hwankatarinabluu.github.io/japan-korea-trip-calc/zh-tw/",
+      "description": "以美元、日圓與韓元並列比較東京、大阪與首爾多日旅費，支援自訂匯率與各項費用拆解。"
+    }
+  ]
+}
+  </script>
+
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-muted: #f1f5f9;
+      --ink: #0f172a;
+      --ink-secondary: #475569;
+      --ink-muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --accent: #2563eb;
+      --accent-dark: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --violet: #6d28d9;
+      --violet-soft: #f5f3ff;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 28px -12px rgba(15, 23, 42, 0.14);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      overflow-x: clip;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding: 0 24px;
+      }
+    }
+
+    /* Top Nav */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 60px;
+      padding: 8px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #0f172a 0%, #2563eb 100%);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      padding: 6px 11px;
+      border-radius: 999px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--surface-muted);
+      color: var(--ink);
+    }
+
+    .nav-link.active {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 48px 0 36px;
+    }
+
+    @media (min-width: 768px) {
+      .hero {
+        padding: 68px 0 48px;
+      }
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px 20px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media (min-width: 768px) {
+      .hero-card {
+        padding: 48px 44px;
+      }
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      background: linear-gradient(90deg, #2563eb, #059669, #7c3aed);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      margin-bottom: 16px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      flex-shrink: 0;
+    }
+
+    .hero h1 {
+      margin: 0 0 14px;
+      font-size: clamp(1.85rem, 4.2vw, 3rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      max-width: 18ch;
+    }
+
+    .hero-lead {
+      margin: 0 0 24px;
+      color: var(--ink-secondary);
+      font-size: clamp(1rem, 1.8vw, 1.125rem);
+      max-width: 60ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: #1e293b;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-muted);
+    }
+
+    .hero-meta {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+    }
+
+    .meta-stat {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .meta-stat strong {
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+
+    .meta-stat span {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    /* Section */
+    .section {
+      padding: 20px 0 44px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(1.35rem, 2.6vw, 1.75rem);
+      letter-spacing: -0.025em;
+    }
+
+    .section-head p {
+      margin: 4px 0 0;
+      color: var(--ink-secondary);
+      font-size: 0.95rem;
+    }
+
+    /* Tool Cards */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 820px) {
+      .tools-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .tool-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .tool-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+
+    .tool-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .tool-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .tag-ai {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+    }
+
+    .tag-tax {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+    }
+
+    .tag-travel {
+      background: var(--violet-soft);
+      color: var(--violet);
+    }
+
+    .tool-year {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .tool-card h3 {
+      margin: 0 0 10px;
+      font-size: 1.2rem;
+      line-height: 1.28;
+      letter-spacing: -0.02em;
+    }
+
+    .tool-desc {
+      margin: 0 0 16px;
+      color: var(--ink-secondary);
+      font-size: 0.93rem;
+    }
+
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .pill-list li {
+      font-size: 0.77rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      background: var(--surface-muted);
+      padding: 4px 9px;
+      border-radius: 6px;
+    }
+
+    .tool-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--surface-muted);
+      color: var(--ink);
+      font-size: 0.9rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tool-card:hover .tool-cta {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+
+    /* Principles Grid */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 720px) {
+      .pillars-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .pillar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+
+    .pillar-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: var(--surface-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      color: var(--ink);
+    }
+
+    .pillar h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      letter-spacing: -0.01em;
+    }
+
+    .pillar p {
+      margin: 0;
+      color: var(--ink-secondary);
+      font-size: 0.9rem;
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 32px 0;
+      margin-top: 24px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    @media (min-width: 720px) {
+      .footer-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-dark);
+    }
+
+    .footer-note {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--ink);
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+  <meta property="og:locale" content="zh_TW">
+<!-- I18N_HREFLANG_START -->
+  <link rel="alternate" hreflang="en" href="https://hwankatarinabluu.github.io/calcbench/">
+  <link rel="alternate" hreflang="ja" href="https://hwankatarinabluu.github.io/calcbench/ja/">
+  <link rel="alternate" hreflang="es-419" href="https://hwankatarinabluu.github.io/calcbench/es-419/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://hwankatarinabluu.github.io/calcbench/zh-tw/">
+  <link rel="alternate" hreflang="x-default" href="https://hwankatarinabluu.github.io/calcbench/">
+  <!-- I18N_HREFLANG_END -->
+<!-- I18N_STYLE_START -->
+  <style data-i18n-switcher="true">
+    .cb-lang-bar{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;padding:8px 12px;background:rgba(15,23,42,.95);border-bottom:1px solid rgba(148,163,184,.2);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:12px;line-height:1.2;position:relative;z-index:90;box-sizing:border-box;width:100%;}
+    .cb-lang-bar__label{color:#94a3b8;font-weight:600;margin-right:2px;user-select:none;}
+    .cb-lang-bar__link{display:inline-flex;align-items:center;padding:5px 9px;border-radius:999px;color:#e2e8f0;text-decoration:none;border:1px solid rgba(148,163,184,.28);background:rgba(30,41,59,.65);transition:background .15s ease,border-color .15s ease,color .15s ease;white-space:nowrap;font-weight:500;}
+    .cb-lang-bar__link:hover{background:rgba(59,130,246,.22);border-color:rgba(96,165,250,.65);color:#fff;}
+    .cb-lang-bar__link[aria-current="page"]{background:#2563eb;border-color:#3b82f6;color:#fff;font-weight:700;}
+    .cb-legal-top{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:7px 14px;background:#fefce8;border-bottom:1px solid #fde68a;color:#713f12;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:12px;line-height:1.45;text-align:center;box-sizing:border-box;width:100%;}
+    .cb-legal-top__badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;background:#854d0e;color:#fff;font-weight:700;font-size:11px;white-space:nowrap;}
+    .cb-legal-footer{max-width:1120px;margin:20px auto 28px;padding:16px 18px;border-radius:12px;background:#f8fafc;border:1px solid #cbd5e1;color:#334155;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:12px;line-height:1.55;box-sizing:border-box;}
+    .cb-legal-footer__title{margin:0 0 8px;font-size:12.5px;font-weight:700;color:#0f172a;}
+    .cb-legal-footer__list{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;}
+    @media (max-width:420px){.cb-lang-bar{padding:6px 8px;gap:4px;}.cb-lang-bar__link{padding:4px 7px;font-size:11.5px;}.cb-legal-top{padding:6px 10px;font-size:11.5px;}}
+  </style>
+  <!-- I18N_STYLE_END -->
+</head>
+<body>
+<!-- I18N_SWITCHER_START -->
+<nav class="cb-lang-bar" aria-label="選擇語言"><span class="cb-lang-bar__label" aria-hidden="true">&#127760;</span><a class="cb-lang-bar__link" href="https://hwankatarinabluu.github.io/calcbench/" hreflang="en" lang="en">EN</a><a class="cb-lang-bar__link" href="https://hwankatarinabluu.github.io/calcbench/ja/" hreflang="ja" lang="ja">日本語</a><a class="cb-lang-bar__link" href="https://hwankatarinabluu.github.io/calcbench/es-419/" hreflang="es-419" lang="es-419">Español</a><a class="cb-lang-bar__link" href="https://hwankatarinabluu.github.io/calcbench/zh-tw/" hreflang="zh-Hant" lang="zh-Hant" aria-current="page">繁體中文</a></nav>
+<!-- I18N_SWITCHER_END -->
+<!-- I18N_COMPLIANCE_TOP_START -->
+<div class="cb-legal-top" role="note" data-legal-lang="zh-tw"><span class="cb-legal-top__badge">使用說明</span><span>獨立的免費計算工具，不使用 Cookie、不追蹤、不儲存資料；與 OpenAI、Anthropic、Google 或美國 IRS 無關。本服務針對非歐盟地區（美國、日本、台灣／香港及美洲）設計。</span></div>
+<!-- I18N_COMPLIANCE_TOP_END -->
+<header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="https://hwankatarinabluu.github.io/calcbench/zh-tw/" aria-label="CalcBench Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+            <line x1="8" y1="6" x2="16" y2="6"></line>
+            <line x1="8" y1="11" x2="10" y2="11"></line>
+            <line x1="14" y1="11" x2="16" y2="11"></line>
+            <line x1="8" y1="16" x2="16" y2="16"></line>
+          </svg>
+        </span>
+        <span>CalcBench</span>
+      </a>
+      <nav class="nav-links" aria-label="CalcBench Tools">
+        <a class="nav-link active" href="https://hwankatarinabluu.github.io/calcbench/zh-tw/" aria-current="page">全部工具</a>
+        <a class="nav-link" href="https://hwankatarinabluu.github.io/ai-cost-calc/zh-tw/">AI 成本</a>
+        <a class="nav-link" href="https://hwankatarinabluu.github.io/us-tax-2026/zh-tw/">美國節稅 2026</a>
+        <a class="nav-link" href="https://hwankatarinabluu.github.io/japan-korea-trip-calc/zh-tw/">日韓旅遊預算</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-card">
+          <div class="eyebrow">
+            <span class="dot" aria-hidden="true"></span>
+            100% 瀏覽器運算 · 免註冊 · 所有假設皆可編輯
+          </div>
+          <h1>讓成本、節稅與旅遊決策更透明的免費互動計算機。</h1>
+          <p class="hero-lead">
+            CalcBench 為開發者、上班族與旅人提供公開透明的試算公式，沒有付費牆也沒有黑箱估算。每一項單價、上限與匯率都能在瀏覽器中即時調整。
+          </p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="#calculators">瀏覽 2026 計算工具</a>
+            <button type="button" class="btn-secondary" id="shareHubBtn">複製工具中心連結</button>
+          </div>
+
+          <div class="hero-meta">
+            <div class="meta-stat">
+              <strong>3 款互動計算工具</strong>
+              <span>AI 定價、美國稅務、東亞旅遊</span>
+            </div>
+            <div class="meta-stat">
+              <strong>零伺服器儲存</strong>
+              <span>所有輸入資料完全保留在你的裝置上</span>
+            </div>
+            <div class="meta-stat">
+              <strong>一鍵分享摘要</strong>
+              <span>立即複製整齊的試算摘要分享給親友同事</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="calculators" aria-labelledby="tools-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 id="tools-heading">2026 互動計算工具集</h2>
+            <p>選擇下方工具，透過一鍵範本與可編輯參數快速模擬你的情境。</p>
+          </div>
+        </div>
+
+        <div class="tools-grid">
+          <article class="tool-card">
+            <div>
+              <div class="tool-top">
+                <span class="tool-tag tag-ai">AI 與開發成本</span>
+                <span class="tool-year">2026</span>
+              </div>
+              <h3>AI 訂閱 vs. LLM API 成本比較計算機</h3>
+              <p class="tool-desc">
+                算出每月 $20–$200 固定月費是否比 API 按量計費更省錢。支援 GPT-4o、Claude Sonnet、Gemini Pro 與 Mini/Flash 費率、Prompt 快取與每日損益平衡點。
+              </p>
+              <ul class="pill-list">
+                <li>自訂百萬 Token 費率</li>
+                <li>快取折扣拉桿</li>
+                <li>每日損益平衡次數</li>
+              </ul>
+            </div>
+            <a class="tool-cta" href="https://hwankatarinabluu.github.io/ai-cost-calc/zh-tw/">
+              <span>開啟 AI 成本計算機</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </article>
+
+          <article class="tool-card">
+            <div>
+              <div class="tool-top">
+                <span class="tool-tag tag-tax">美國個人理財與稅務</span>
+                <span class="tool-year">2026</span>
+              </div>
+              <h3>美國年底節稅試算機（401(k)、IRA 與 1099）</h3>
+              <p class="tool-desc">
+                在 12 月 31 日截止前試算聯邦邊際與有效稅率，比較 W-2 上班族與 1099 自僱者加滿 401(k)、IRA、Solo 401(k) 與 HSA 的節稅效果。
+              </p>
+              <ul class="pill-list">
+                <li>W-2 / 1099 雙模式</li>
+                <li>12/31 截止行動清單</li>
+                <li>州稅稅率拉桿</li>
+              </ul>
+            </div>
+            <a class="tool-cta" href="https://hwankatarinabluu.github.io/us-tax-2026/zh-tw/">
+              <span>開啟美國節稅試算機</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </article>
+
+          <article class="tool-card">
+            <div>
+              <div class="tool-top">
+                <span class="tool-tag tag-travel">東亞自由行</span>
+                <span class="tool-year">2026</span>
+              </div>
+              <h3>東京 vs. 大阪 vs. 首爾自由行預算計算機</h3>
+              <p class="tool-desc">
+                以美元、日圓與韓元並列比較 3 至 14 天東京、大阪與首爾旅費。自由調整人數、住宿、機票、樂園、eSIM 與即時匯率，一眼找出最划算城市。
+              </p>
+              <ul class="pill-list">
+                <li>USD / JPY / KRW</li>
+                <li>三城費用拆解</li>
+                <li>CP 值最高首選</li>
+              </ul>
+            </div>
+            <a class="tool-cta" href="https://hwankatarinabluu.github.io/japan-korea-trip-calc/zh-tw/">
+              <span>開啟旅遊預算計算機</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="why-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 id="why-heading">為清晰度、速度與隱私而生</h2>
+            <p>每一款 CalcBench 工具都堅持三項工程原則。</p>
+          </div>
+        </div>
+
+        <div class="pillars-grid">
+          <div class="pillar">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+            </div>
+            <h3>架構級隱私保護</h3>
+            <p>完全不傳送後端表單。你的年薪、Token 用量與旅遊預算都只留在瀏覽器分頁裡。</p>
+          </div>
+
+          <div class="pillar">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="4" y1="21" x2="4" y2="14"></line>
+                <line x1="4" y1="10" x2="4" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12" y2="3"></line>
+                <line x1="20" y1="21" x2="20" y2="16"></line>
+                <line x1="20" y1="12" x2="20" y2="3"></line>
+                <line x1="1" y1="14" x2="7" y2="14"></line>
+                <line x1="9" y1="8" x2="15" y2="8"></line>
+                <line x1="17" y1="16" x2="23" y2="16"></line>
+              </svg>
+            </div>
+            <h3>公開且可編輯的計算公式</h3>
+            <p>API 價格、IRS 提撥上限與匯率會隨時間變動。所有假設都能現場修改，數字永遠不過時。</p>
+          </div>
+
+          <div class="pillar">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+              </svg>
+            </div>
+            <h3>極速載入、零多餘套件</h3>
+            <p>純粹的 HTML、CSS 與原生 JavaScript，不含第三方追蹤或肥大框架，手機與電腦都能瞬間開啟。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="brand" style="margin-bottom: 6px;">
+          <span>CalcBench</span>
+        </div>
+        <p class="footer-note">僅供規劃與教育試算參考。最終稅務、帳單或訂房金額請以官方機構與供應商為準。</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="https://hwankatarinabluu.github.io/calcbench/zh-tw/">CalcBench 首頁</a>
+        <a href="https://hwankatarinabluu.github.io/ai-cost-calc/zh-tw/">AI 成本計算機</a>
+        <a href="https://hwankatarinabluu.github.io/us-tax-2026/zh-tw/">美國節稅 2026</a>
+        <a href="https://hwankatarinabluu.github.io/japan-korea-trip-calc/zh-tw/">日韓旅遊預算</a>
+      </nav>
+    </div>
+  </footer>
+<!-- I18N_COMPLIANCE_FOOTER_START -->
+<aside class="cb-legal-footer" role="note" aria-label="法令揭露、隱私保護與免責聲明（台灣／香港：公平交易法）" data-legal-footer="zh-tw"><p class="cb-legal-footer__title">法令揭露、隱私保護與免責聲明（台灣／香港：公平交易法）</p><ul class="cb-legal-footer__list"><li>公平交易法揭露：【廣告／聯盟行銷揭露】本頁包含合作推廣連結。透過推薦連結申辦或預訂可能為 CalcBench 帶來分潤，但不會增加你的任何費用，亦不影響計算公式的客觀性。</li><li>隱私保護：100% 本機瀏覽器運算，不使用 Cookie、不載入第三方分析追蹤或外部 CDN／字型，也不永久儲存任何資料；輸入內容僅暫存於瀏覽器記憶體，關閉分頁即銷毀。</li><li>商標非關聯聲明：本工具為獨立開發之免費試算工具，與 OpenAI、Anthropic、Google 或美國 IRS 無從屬或官方合作關係。</li><li>使用地區聲明：本服務針對非歐盟地區（美國、日本、台灣／香港及美洲）使用者設計，並非為歐盟／歐洲經濟區（EEA）境內使用而提供。</li></ul></aside>
+<!-- I18N_COMPLIANCE_FOOTER_END -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      var shareBtn = document.getElementById("shareHubBtn");
+      var toastEl = document.getElementById("toast");
+      var toastTimer = null;
+
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove("show");
+        }, 2600);
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(text);
+        }
+        return new Promise(function (resolve, reject) {
+          try {
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            ta.setAttribute("readonly", "");
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+            resolve();
+          } catch (err) {
+            reject(err);
+          }
+        });
+      }
+
+      if (shareBtn) {
+        shareBtn.addEventListener("click", function () {
+          var summary =
+            "CalcBench — Free browser-only 2026 calculators for AI API vs Subscription costs, US Tax Savings, and Tokyo/Osaka/Seoul trip budgets:\nhttps://hwankatarinabluu.github.io/calcbench/";
+          copyText(summary)
+            .then(function () {
+              showToast("CalcBench link copied to clipboard");
+            })
+            .catch(function () {
+              showToast("Copy failed — copy the URL from your address bar");
+            });
+        });
+      }
+    })();
+  </script>
+<!-- I18N_RUNTIME_START -->
+<script data-i18n-runtime="true">
+(function(){
+  var CFG = {"lang":"zh-tw","htmlLang":"zh-Hant","site":"calcbench","canonicalUrl":"https://hwankatarinabluu.github.io/calcbench/zh-tw/","enUrl":"https://hwankatarinabluu.github.io/calcbench/","baseOrigin":"https://hwankatarinabluu.github.io","pathPrefix":"zh-tw/","siteSlugs":["calcbench","ai-cost-calc","us-tax-2026","japan-korea-trip-calc"],"sharePrefix":"","copiedToast":"","phrases":[["Compare 3- to 14-day trips across Tokyo, Osaka, and Seoul side by side in USD, JPY, and KRW. Adjust travelers, hotels, flights, theme parks, eSIMs, and live exchange rates to spot the best value city.","以美元、日圓與韓元並列比較 3 至 14 天東京、大阪與首爾旅費。自由調整人數、住宿、機票、樂園、eSIM 與即時匯率，一眼找出最划算城市。"],["Find out whether a $20–$200/month flat AI plan beats pay-as-you-go API tokens. Model GPT-4o, Claude Sonnet, Gemini Pro, and Mini/Flash pricing with prompt caching and daily break-even thresholds.","算出每月 $20–$200 固定月費是否比 API 按量計費更省錢。支援 GPT-4o、Claude Sonnet、Gemini Pro 與 Mini/Flash 費率、Prompt 快取與每日損益平衡點。"],["Estimate your federal marginal and effective brackets before the December 31 cutoff. Compare W-2 and 1099 self-employed savings from maximizing remaining 401(k), IRA, Solo 401(k), and HSA room.","在 12 月 31 日截止前試算聯邦邊際與有效稅率，比較 W-2 上班族與 1099 自僱者加滿 401(k)、IRA、Solo 401(k) 與 HSA 的節稅效果。"],["CalcBench gives builders, workers, and travelers transparent math without paywalls or black-box estimates. Every rate, limit, and exchange assumption can be edited live right in your browser.","CalcBench 為開發者、上班族與旅人提供公開透明的試算公式，沒有付費牆也沒有黑箱估算。每一項單價、上限與匯率都能在瀏覽器中即時調整。"],["CalcBench — Free browser-only 2026 calculators for AI API vs Subscription costs, US Tax Savings, and Tokyo/Osaka/Seoul trip budgets:","CalcBench — 免費純瀏覽器 2026 計算工具（AI 訂閱 vs. API 成本、美國節稅、東京/大阪/首爾旅遊預算）："],["Pure HTML, CSS, and vanilla JavaScript with zero third-party scripts or frameworks—loads instantly on mobile and desktop.","純粹的 HTML、CSS 與原生 JavaScript，不含第三方追蹤或肥大框架，手機與電腦都能瞬間開啟。"],["API rates, IRS contribution caps, and currency rates evolve. Edit any assumption inline so numbers never go stale.","API 價格、IRS 提撥上限與匯率會隨時間變動。所有假設都能現場修改，數字永遠不過時。"],["Educational planning tools only. Verify final tax, billing, or booking figures with official providers.","僅供規劃與教育試算參考。最終稅務、帳單或訂房金額請以官方機構與供應商為準。"],["Zero backend form submissions. Your income, token usage, and trip budget stay inside your browser tab.","完全不傳送後端表單。你的年薪、Token 用量與旅遊預算都只留在瀏覽器分頁裡。"],["Pick a tool below to model scenarios with instant presets and editable parameters.","選擇下方工具，透過一鍵範本與可編輯參數快速模擬你的情境。"],["Every CalcBench calculator follows three strict engineering defaults.","每一款 CalcBench 工具都堅持三項工程原則。"],["Free interactive calculators for cost, tax \u0026 travel decisions.","讓成本、節稅與旅遊決策更透明的免費互動計算機。"],["100% Browser-Side · No Sign-Up · Editable Assumptions","100% 瀏覽器運算 · 免註冊 · 所有假設皆可編輯"],["US Year-End 401(k), IRA \u0026 1099 Tax Savings Calculator","美國年底節稅試算機（401(k)、IRA 與 1099）"],["Copy failed — copy the URL from your address bar","複製失敗 — 請從網址列手動複製連結"],["Tokyo vs Osaka vs Seoul Trip Budget Calculator","東京 vs. 大阪 vs. 首爾自由行預算計算機"],["AI Subscription vs LLM API Cost Calculator","AI 訂閱 vs. LLM API 成本比較計算機"],["All inputs stay strictly on your device","所有輸入資料完全保留在你的裝置上"],["AI Pricing, US Tax, East Asia Travel","AI 定價、美國稅務、東亞旅遊"],["Copy clean text breakdowns to share","立即複製整齊的試算摘要分享給親友同事"],["Built for clarity, speed \u0026 privacy","為清晰度、速度與隱私而生"],["CalcBench link copied to clipboard","已複製 CalcBench 連結到剪貼簿"],["Open Trip Budget Calculator","開啟旅遊預算計算機"],["Transparent, Editable Math","公開且可編輯的計算公式"],["Browse 2026 Calculators","瀏覽 2026 計算工具"],["Open AI Cost Calculator","開啟 AI 成本計算機"],["Dec 31 Cutoff Checklist","12/31 截止行動清單"],["Private by Architecture","架構級隱私保護"],["Copy Hub Link to Share","複製工具中心連結"],["Break-Even Prompts/Day","每日損益平衡次數"],["Open US Tax Calculator","開啟美國節稅試算機"],["2026 Calculator Suite","2026 互動計算工具集"],["Prompt Caching Slider","快取折扣拉桿"],["3 Interactive Tools","3 款互動計算工具"],["Zero Server Storage","零伺服器儲存"],["One-Click Summaries","一鍵分享摘要"],["Editable $/1M Rates","自訂百萬 Token 費率"],["US Personal Finance","美國個人理財與稅務"],["Instant, Zero Bloat","極速載入、零多餘套件"],["Japan \u0026 Korea Trip","日韓旅遊預算"],["AI Cost Calculator","AI 成本計算機"],["W-2 \u0026 1099 Modes","W-2 / 1099 雙模式"],["State Tax Slider","州稅稅率拉桿"],["East Asia Travel","東亞自由行"],["3-City Breakdown","三城費用拆解"],["Best Value Pick","CP 值最高首選"],["AI \u0026 Dev Costs","AI 與開發成本"],["CalcBench Hub","CalcBench 首頁"],["US Tax 2026","美國節稅 2026"],["All Tools","全部工具"],["AI Cost","AI 成本"]],"patterns":[]};
+  window.__CALCBENCH_I18N__ = CFG;
+  var compiledPatterns = (CFG.patterns || []).map(function(p){ return [new RegExp(p[0], p[2] || 'g'), p[1]]; });
+  function translateString(str) {
+    if (typeof str !== 'string' || !str.trim()) return str;
+    var lead = (str.match(/^\s*/) || [''])[0];
+    var trail = (str.match(/\s*$/) || [''])[0];
+    var collapsed = str.trim().replace(/\s+/g, ' ');
+    for (var i = 0; i < CFG.phrases.length; i++) {
+      if (collapsed === CFG.phrases[i][0]) return lead + CFG.phrases[i][1] + trail;
+    }
+    var out = str;
+    for (var j = 0; j < CFG.phrases.length; j++) {
+      if (out.indexOf(CFG.phrases[j][0]) !== -1) {
+        out = out.split(CFG.phrases[j][0]).join(CFG.phrases[j][1]);
+      }
+    }
+    for (var k = 0; k < compiledPatterns.length; k++) {
+      out = out.replace(compiledPatterns[k][0], compiledPatterns[k][1]);
+    }
+    return out;
+  }
+  function localizeUrlText(str) {
+    if (typeof str !== 'string') return str;
+    var out = str;
+    for (var i = 0; i < CFG.siteSlugs.length; i++) {
+      var base = CFG.baseOrigin + '/' + CFG.siteSlugs[i] + '/';
+      var localized = base + CFG.pathPrefix;
+      if (out.indexOf(base) !== -1 && out.indexOf(localized) === -1) {
+        out = out.split(base).join(localized);
+      }
+    }
+    return out;
+  }
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+    var origWrite = navigator.clipboard.writeText.bind(navigator.clipboard);
+    navigator.clipboard.writeText = function(text) {
+      var localized = localizeUrlText(translateString(String(text || '')));
+      return origWrite(localized);
+    };
+  }
+  var SKIP_TAGS = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1, CODE: 1, PRE: 1 };
+  var translating = false;
+  function walkNode(root) {
+    if (!root) return;
+    if (root.nodeType === 3) {
+      var parent = root.parentElement;
+      if (!parent || SKIP_TAGS[parent.tagName] || parent.closest('.cb-lang-bar, .cb-legal-top, .cb-legal-footer')) return;
+      var next = translateString(root.nodeValue);
+      if (next !== root.nodeValue) root.nodeValue = next;
+      return;
+    }
+    if (root.nodeType !== 1) return;
+    if (SKIP_TAGS[root.tagName] || (root.classList && (root.classList.contains('cb-lang-bar') || root.classList.contains('cb-legal-top') || root.classList.contains('cb-legal-footer')))) return;
+    if (root.tagName === 'A' && root.hasAttribute('href')) {
+      var href = root.getAttribute('href');
+      var nextHref = localizeUrlText(href);
+      if (nextHref !== href) root.setAttribute('href', nextHref);
+    }
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    var n;
+    while ((n = walker.nextNode())) {
+      var p = n.parentElement;
+      if (!p || SKIP_TAGS[p.tagName] || p.closest('.cb-lang-bar, .cb-legal-top, .cb-legal-footer')) continue;
+      var v = translateString(n.nodeValue);
+      if (v !== n.nodeValue) n.nodeValue = v;
+    }
+  }
+  function runPass(target) {
+    if (translating) return;
+    translating = true;
+    try { walkNode(target || document.body); } finally { translating = false; }
+  }
+  runPass(document.body);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function(){ runPass(document.body); });
+  }
+  if (typeof MutationObserver === 'function' && document.body) {
+    var obs = new MutationObserver(function(muts) {
+      if (translating) return;
+      translating = true;
+      try {
+        for (var i = 0; i < muts.length; i++) {
+          var m = muts[i];
+          if (m.type === 'characterData') {
+            walkNode(m.target);
+          } else if (m.addedNodes && m.addedNodes.length) {
+            for (var j = 0; j < m.addedNodes.length; j++) walkNode(m.addedNodes[j]);
+          }
+        }
+      } finally {
+        translating = false;
+      }
+    });
+    obs.observe(document.body, { subtree: true, childList: true, characterData: true });
+  }
+})();
+</script>
+<!-- I18N_RUNTIME_END -->
+</body>
+</html>
